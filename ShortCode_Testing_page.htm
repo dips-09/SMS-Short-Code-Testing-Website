@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>ShortCode Testing</title>
+<script language="javascript" type="text/javascript">
+// <!CDATA[
+
+var baseurl = 'http://localhost/login.htm?x=zdvtl9clst944nzarfv2f3jyruew6d7eax977en8mnselr4rntnq';
+function Trim( val)
+{
+	if(val)
+		return val.replace(/^\s+/,'').replace(/\s+$/,'');
+	else
+	 return '';	
+}
+
+function btnCreate_onclick() {
+
+    var url = document.getElementById('txtUrl');
+    url = Trim(url.value);
+    if(url.length == 0)
+    	{
+    	   alert("Specify Port Name");
+    	   return false;
+    	} 
+    
+    var code = document.getElementById('smscode');
+    code = Trim(smscode.value);
+    if(code.length == 0)
+    	{
+     	 alert("Specify Code");
+       	 return false;
+    	} 
+    
+   var mobile = document.getElementById('mobile');
+    mobile = Trim(mobile.value);
+    if(mobile.length == 0)
+    	{
+       	 alert("Specify mobile");
+      	  return false;
+   	 } 
+    
+   
+url ='http://'+url+'/ProcessAnonymous/ProcessShortCodeItem?sms=' + code+ '&mobile='+mobile;
+
+    
+	window.open(url );
+  //  window.open('http://localhost/sn/app/setup/shortcode/newshortcodeitem.aspx','smsitem');
+    
+//    window.open(url + '&smscode=' + code+ '&mobile='+mobile);
+  //  window.open('http://localhost/sn/app/sales/findleads.aspx','smsitem');
+ 
+}
+
+// ]]>
+</script>
+</head>
+<body>
+<table border="0">
+<tr><td>Port:</td><td><input id="txtUrl" name="txtUrl" type="text" /></td></tr>
+<tr><td>SMS Code</td> <td><input id="smscode" name="smscode" type="text" /></td></tr>
+<tr><td>Mobile</td><td><input id="mobile" name="mobile" type="text" /></td></tr>
+<tr><td></td><td><input id="btnCreate" name="btnCreate" type="button" value="Create" onclick="return btnCreate_onclick()" /></td></tr>
+
+</table>
+    
+
+</body>
+</html>
